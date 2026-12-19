@@ -22,32 +22,197 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: radial-gradient(circle at 50% 0%, #2a0a0f 0%, #0a0608 70%);
+    background: #0a0608;
     color: var(--text);
     min-height: 100vh;
-    padding: 12px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     -webkit-tap-highlight-color: transparent;
     overflow: hidden;
   }
+
+  .bar-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bar-backwall {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, #3a0a12 0%, #1a0508 50%, #0a0304 100%);
+  }
+  .bar-backwall::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(230,28,46,0.04) 0 1px, transparent 1px 60px),
+      repeating-linear-gradient(0deg, rgba(230,28,46,0.03) 0 1px, transparent 1px 80px);
+  }
+  .shelf {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(180deg, #3a1a10, #1a0a06);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+  }
+  .shelf-1 { top: 18%; }
+  .shelf-2 { top: 34%; }
+  .shelf-3 { top: 50%; }
+  .bottles {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 0 10px;
+  }
+  .bottles-1 { top: calc(18% - 48px); height: 48px; }
+  .bottles-2 { top: calc(34% - 42px); height: 42px; }
+  .bottles-3 { top: calc(50% - 38px); height: 38px; }
+  .bottle {
+    width: 14px;
+    height: 100%;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(180deg, rgba(230,28,46,0.5), rgba(122,16,32,0.8));
+    box-shadow: 0 0 8px rgba(230,28,46,0.3);
+    position: relative;
+  }
+  .bottle::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 8px;
+    border-radius: 2px 2px 0 0;
+    background: rgba(230,28,46,0.4);
+  }
+  .bottle:nth-child(2n) { height: 85%; background: linear-gradient(180deg, rgba(255,160,74,0.4), rgba(138,74,26,0.8)); }
+  .bottle:nth-child(3n) { height: 70%; background: linear-gradient(180deg, rgba(192,92,255,0.4), rgba(92,26,138,0.8)); }
+  .bottle:nth-child(5n) { height: 95%; background: linear-gradient(180deg, rgba(92,255,138,0.3), rgba(26,122,58,0.7)); }
+
+  .bar-counter {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background:
+      linear-gradient(180deg, #4a1a0e 0%, #2a0e06 40%, #1a0804 100%);
+    border-top: 3px solid #6a2a16;
+    box-shadow:
+      0 -8px 30px rgba(230,28,46,0.25),
+      inset 0 2px 0 rgba(255,180,120,0.15);
+  }
+  .bar-counter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(230,28,46,0.6), transparent);
+  }
+  .bar-counter::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255,180,120,0.1);
+  }
+  .bar-counter-glow {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(230,28,46,0.15), transparent 70%);
+    filter: blur(8px);
+  }
+
+  .hanging-sign {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+  }
+  .chain {
+    width: 4px;
+    height: 36px;
+    background: repeating-linear-gradient(180deg,
+      #6a5a50 0px, #6a5a50 4px,
+      #3a2a20 4px, #3a2a20 8px);
+    box-shadow: 0 0 4px rgba(0,0,0,0.6);
+  }
+  .sign-board {
+    background: linear-gradient(180deg, #2a0e08, #1a0604);
+    border: 2px solid #6a2a16;
+    border-radius: 4px;
+    padding: 6px 18px;
+    box-shadow:
+      0 0 20px rgba(230,28,46,0.35),
+      inset 0 1px 0 rgba(255,180,120,0.2);
+    animation: signSway 4s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  @keyframes signSway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .sign-board .sign-text {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(230,28,46,0.8);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sign-board .sign-sub {
+    font-size: 7px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: 1px;
+  }
+
   .app {
     width: 100%;
     max-width: 480px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     flex: 1;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 130px;
   }
+
   .header {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 8px 12px;
-    background: linear-gradient(90deg, rgba(230,28,46,0.15), rgba(0,0,0,0));
+    background: linear-gradient(90deg, rgba(230,28,46,0.2), rgba(0,0,0,0));
     border-left: 3px solid var(--accent);
     border-radius: 8px;
+    margin-top: 8px;
   }
   .header .icon {
     width: 38px;
@@ -62,40 +227,54 @@
     box-shadow: var(--neon);
   }
   .header .title h1 {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: 0.5px;
     color: var(--accent);
     text-transform: uppercase;
   }
   .header .title p {
-    font-size: 11px;
+    font-size: 10px;
     color: var(--muted);
     margin-top: 2px;
   }
-
-  .scoreboard {
+  .header .mute-btn {
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(230,28,46,0.4);
+    background: rgba(26,11,14,0.9);
+    color: var(--accent);
+    font-size: 16px;
+    cursor: pointer;
     display: flex;
-    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
   }
+  .header .mute-btn:active { transform: scale(0.9); }
+  .header .mute-btn.muted { color: var(--muted); border-color: var(--muted); }
+
+  .scoreboard { display: flex; gap: 8px; }
   .score-card {
     flex: 1;
-    background: var(--surface);
+    background: rgba(26,11,14,0.85);
     border-radius: var(--radius);
-    padding: 10px;
+    padding: 8px;
     text-align: center;
-    border: 1px solid rgba(230,28,46,0.2);
-    position: relative;
-    overflow: hidden;
+    border: 1px solid rgba(230,28,46,0.25);
+    backdrop-filter: blur(4px);
   }
   .score-card .label {
-    font-size: 10px;
+    font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--muted);
   }
   .score-card .value {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
     margin-top: 2px;
     text-shadow: var(--neon);
@@ -103,10 +282,10 @@
   .score-card.player .value { color: #fff; }
   .score-card.femme .value { color: var(--accent); }
   .progress {
-    height: 6px;
+    height: 5px;
     background: rgba(255,255,255,0.08);
     border-radius: 3px;
-    margin-top: 6px;
+    margin-top: 5px;
     overflow: hidden;
   }
   .progress-bar {
@@ -119,20 +298,27 @@
 
   .round-info {
     text-align: center;
-    font-size: 11px;
+    font-size: 10px;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 2px;
   }
+  .round-info .level-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 1px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    margin-left: 6px;
+    box-shadow: var(--neon);
+  }
 
-  /* === СТОЛ === */
   .table {
     flex: 1;
-    background:
-      radial-gradient(ellipse at 50% 100%, rgba(230,28,46,0.15), transparent 70%),
-      var(--surface);
+    background: rgba(26,11,14,0.75);
     border-radius: var(--radius);
-    padding: 20px 12px;
+    padding: 14px 10px;
     border: 1px solid rgba(230,28,46,0.2);
     display: flex;
     flex-direction: column;
@@ -140,45 +326,33 @@
     justify-content: center;
     position: relative;
     overflow: hidden;
-    min-height: 340px;
-  }
-  .table::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      repeating-linear-gradient(90deg, rgba(230,28,46,0.03) 0 2px, transparent 2px 40px),
-      repeating-linear-gradient(0deg, rgba(230,28,46,0.03) 0 2px, transparent 2px 40px);
-    pointer-events: none;
+    min-height: 300px;
+    backdrop-filter: blur(3px);
   }
   .table-title {
-    font-size: 13px;
+    font-size: 12px;
     text-align: center;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     color: var(--text);
     font-weight: 700;
     letter-spacing: 0.5px;
-    min-height: 18px;
-    position: relative;
-    z-index: 1;
+    min-height: 16px;
   }
   .table-title.shuffling { color: var(--accent); text-shadow: var(--neon); }
 
-  /* === РЮМКИ === */
   .glasses-stage {
     position: relative;
     width: 100%;
-    max-width: 360px;
-    height: 190px;
-    z-index: 1;
+    max-width: 340px;
+    height: 180px;
   }
   .glass {
     position: absolute;
     top: 10px;
     left: 50%;
-    width: 96px;
+    width: 90px;
     height: 160px;
-    margin-left: -48px;
+    margin-left: -45px;
     cursor: pointer;
     transition: transform 0.45s cubic-bezier(.34,1.56,.64,1),
                 filter 0.2s, opacity 0.2s;
@@ -187,80 +361,81 @@
     align-items: center;
     justify-content: flex-end;
     user-select: none;
-    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
   }
   .glass .num {
     position: absolute;
     top: -2px;
     left: 50%;
     transform: translateX(-50%);
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background: var(--accent);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
     z-index: 2;
     box-shadow: var(--neon);
   }
-  .glass svg {
-    width: 80px;
-    height: 130px;
-    overflow: visible;
-  }
+  .glass svg { width: 72px; height: 120px; overflow: visible; }
   .glass .label {
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 9px;
+    font-weight: 700;
     text-align: center;
     color: var(--text);
     margin-top: 2px;
     line-height: 1.2;
-    min-height: 24px;
+    min-height: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .glass .label.hidden { color: var(--muted); font-size: 14px; letter-spacing: 2px; }
-  .glass.picked {
-    filter: drop-shadow(0 0 16px var(--accent));
+  .glass .label.hidden { color: var(--muted); font-size: 13px; letter-spacing: 2px; }
+  .glass .abv-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 9px;
+    border: 1px solid var(--accent);
+    z-index: 2;
   }
-  .glass.disabled {
-    pointer-events: none;
-    opacity: 0.35;
-  }
-  .glass.shake {
-    animation: shake 0.3s infinite;
-  }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0) rotate(0); }
-    25% { transform: translateX(-3px) rotate(-2deg); }
-    75% { transform: translateX(3px) rotate(2deg); }
-  }
+  .glass .abv-badge.hidden { color: var(--muted); border-color: var(--muted); }
+  .glass.picked { filter: drop-shadow(0 0 16px var(--accent)); }
+  .glass.disabled { pointer-events: none; opacity: 0.35; }
 
-  /* === РЕЗУЛЬТАТ === */
   .result {
-    background: var(--surface);
+    background: rgba(26,11,14,0.9);
     border-radius: var(--radius);
-    padding: 14px;
+    padding: 10px;
     border: 1px solid var(--accent);
     box-shadow: var(--neon);
-    display: none;
-    animation: fadeIn 0.3s ease;
+    min-height: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    backdrop-filter: blur(4px);
   }
-  .result.show { display: block; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+  .result .placeholder {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    font-style: italic;
   }
   .result .line {
     display: flex;
     justify-content: space-between;
-    padding: 5px 0;
-    font-size: 13px;
+    padding: 3px 0;
+    font-size: 12px;
   }
   .result .line .who { color: var(--muted); }
   .result .line .what { font-weight: 600; }
@@ -269,26 +444,26 @@
   .result .divider {
     height: 1px;
     background: rgba(230,28,46,0.2);
-    margin: 6px 0;
+    margin: 3px 0;
   }
   .result .verdict {
     text-align: center;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
-    padding: 10px;
-    border-radius: 10px;
-    margin-top: 8px;
+    padding: 7px;
+    border-radius: 8px;
+    margin-top: 5px;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
-  .verdict.win { background: rgba(230,28,46,0.15); color: var(--accent); }
+  .verdict.win { background: rgba(230,28,46,0.2); color: var(--accent); }
   .verdict.lose { background: rgba(255,255,255,0.08); color: var(--muted); }
 
   .btn {
-    padding: 14px;
-    border-radius: 12px;
+    padding: 12px;
+    border-radius: 10px;
     border: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -304,23 +479,81 @@
   }
   .hidden { display: none !important; }
 
-  /* Всплывающий значок */
-  .puke-emoji {
+  .level-banner {
     position: fixed;
-    font-size: 60px;
-    pointer-events: none;
-    opacity: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: linear-gradient(135deg, #1a0604, #2a0e08);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 24px 40px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(230,28,46,0.6);
     z-index: 100;
-    animation: puke 1.2s forwards;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
   }
-  @keyframes puke {
-    0% { opacity: 1; transform: scale(0.5) rotate(0); }
-    50% { opacity: 1; transform: scale(1.3) rotate(15deg); }
-    100% { opacity: 0; transform: scale(1) rotate(0) translateY(40px); }
+  .level-banner.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .level-banner .lvl-num {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(230,28,46,0.9);
+    line-height: 1;
+  }
+  .level-banner .lvl-text {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6px;
   }
 </style>
 </head>
 <body>
+
+<div class="bar-scene">
+  <div class="bar-backwall"></div>
+
+  <div class="shelf shelf-1"></div>
+  <div class="bottles bottles-1">
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+  </div>
+
+  <div class="shelf shelf-2"></div>
+  <div class="bottles bottles-2">
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+  </div>
+
+  <div class="shelf shelf-3"></div>
+  <div class="bottles bottles-3">
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+    <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
+  </div>
+
+  <div class="hanging-sign">
+    <div class="chain"></div>
+    <div class="sign-board">
+      <div class="sign-text">PANDEMONIUM</div>
+      <div class="sign-sub">Hell's Bar · Est. 2019</div>
+    </div>
+  </div>
+
+  <div class="bar-counter">
+    <div class="bar-counter-glow"></div>
+  </div>
+</div>
+
 <div class="app">
   <div class="header">
     <div class="icon">😈</div>
@@ -328,6 +561,7 @@
       <h1>Pukey Goddess Shot Trick</h1>
       <p>Перепей демоницу — или стань её добычей</p>
     </div>
+    <button class="mute-btn muted" id="muteBtn" onclick="toggleMusic()">🔇</button>
   </div>
 
   <div class="scoreboard">
@@ -351,13 +585,23 @@
   </div>
 
   <div class="result" id="result">
-    <div id="resultContent"></div>
+    <div class="placeholder" id="placeholder">Выбери рюмку — результат появится здесь</div>
+    <div id="resultContent" class="hidden"></div>
   </div>
 
   <button class="btn btn-primary hidden" id="restartBtn" onclick="startGame()">
     🔄 Новая партия
   </button>
 </div>
+
+<div class="level-banner" id="levelBanner">
+  <div class="lvl-num" id="lvlNum">2</div>
+  <div class="lvl-text">Уровень</div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="Music.ogg" type="audio/ogg">
+</audio>
 
 <script>
 const tg = window.Telegram.WebApp;
@@ -366,21 +610,55 @@ tg.expand();
 if (tg.setHeaderColor) tg.setHeaderColor('#0a0608');
 if (tg.setBackgroundColor) tg.setBackgroundColor('#0a0608');
 
+const music = document.getElementById('bgMusic');
+const muteBtn = document.getElementById('muteBtn');
+let musicStarted = false;
+
+music.volume = 0.35;
+
+function startMusic() {
+  if (musicStarted) return;
+  musicStarted = true;
+  music.play().then(() => {
+    muteBtn.classList.remove('muted');
+    muteBtn.textContent = '🔊';
+  }).catch(() => {
+    musicStarted = false;
+  });
+}
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      muteBtn.classList.remove('muted');
+      muteBtn.textContent = '🔊';
+    }).catch(() => {});
+  } else {
+    music.pause();
+    muteBtn.classList.add('muted');
+    muteBtn.textContent = '🔇';
+  }
+}
+
 const DRINKS = [
-  { name: "Вода",         abv: -3, color: "#4aa3ff", color2: "#1a4a7a" },
-  { name: "Люцифабсент",  abv: 1,  color: "#5cff8a", color2: "#1a7a3a" },
-  { name: "Бельфемёд",    abv: 1,  color: "#ffe25c", color2: "#8a7a1a" },
-  { name: "Мамонтро",     abv: 5,  color: "#ff8a3a", color2: "#8a3a1a" },
-  { name: "Сатаводка",    abv: 5,  color: "#ff3a4a", color2: "#8a1a2a" },
-  { name: "Вельзебурбон", abv: 5,  color: "#c07a3a", color2: "#6a3a1a" },
-  { name: "Левиавит",     abv: 5,  color: "#c05cff", color2: "#5c1a8a" },
-  { name: "Асморетто",    abv: 5,  color: "#ffa04a", color2: "#8a4a1a" },
-  { name: "Хеллспиритус", abv: 9,  color: "#8a8a8a", color2: "#1a1a1a" },
-  { name: "Астакила",     abv: 9,  color: "#f0f0f0", color2: "#6a6a6a" },
+  { name: "Люцифабсент",  abv: 1,  color: "#5cff8a", color2: "#1a7a3a", unlock: 1 },
+  { name: "Мамонтро",     abv: 5,  color: "#ff8a3a", color2: "#8a3a1a", unlock: 1 },
+  { name: "Хеллспиритус", abv: 9,  color: "#8a8a8a", color2: "#1a1a1a", unlock: 1 },
+
+  { name: "Бельфемёд",    abv: 1,  color: "#ffe25c", color2: "#8a7a1a", unlock: 2 },
+  { name: "Сатаводка",    abv: 5,  color: "#ff3a4a", color2: "#8a1a2a", unlock: 2 },
+
+  { name: "Вода",         abv: -3, color: "#4aa3ff", color2: "#1a4a7a", unlock: 3 },
+  { name: "Вельзебурбон", abv: 5,  color: "#c07a3a", color2: "#6a3a1a", unlock: 3 },
+
+  { name: "Левиавит",     abv: 5,  color: "#c05cff", color2: "#5c1a8a", unlock: 4 },
+  { name: "Асморетто",    abv: 5,  color: "#ffa04a", color2: "#8a4a1a", unlock: 4 },
+
+  { name: "Астакила",     abv: 9,  color: "#f0f0f0", color2: "#6a6a6a", unlock: 5 },
 ];
 const PLAYER_MAX = 30;
 const FEMME_MAX = 30;
-const POSITIONS = [-105, 0, 105];
+const POSITIONS = [-100, 0, 100];
 
 let state = null;
 let phase = "idle";
@@ -413,6 +691,15 @@ function shuffleArray(arr) {
 }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
+function availableDrinks() {
+  const lvl = state.level;
+  let pool = DRINKS.filter(d => d.unlock <= lvl);
+  if (state.round === 1) {
+    pool = pool.filter(d => d.abv > 0);
+  }
+  return pool;
+}
+
 function glassSVG(drink, hide) {
   const c1 = drink.color || "#ff3a4a";
   const c2 = drink.color2 || "#8a1a2a";
@@ -435,33 +722,32 @@ function glassSVG(drink, hide) {
         <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
     </defs>
-    <!-- Ножка -->
     <rect x="37" y="100" width="6" height="20" fill="rgba(255,255,255,0.15)"/>
     <ellipse cx="40" cy="122" rx="18" ry="4" fill="rgba(255,255,255,0.12)"/>
-    <!-- Чаша -->
     <path d="M14,14 L66,14 L60,102 Q40,108 20,102 Z" fill="rgba(10,6,8,0.5)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
-    <!-- Жидкость -->
     <path d="M20,40 L60,40 L56,98 Q40,103 24,98 Z" fill="url(#g-${drink.name})" ${hide ? '' : 'filter="url(#glow)"'}/>
-    <!-- Блик -->
     <path d="M24,16 L30,16 L27,44 L21,44 Z" fill="rgba(255,255,255,0.15)"/>
-    <!-- Ободок -->
     <ellipse cx="40" cy="14" rx="26" ry="4" fill="none" stroke="url(#glass-rim)" stroke-width="1.5"/>
-    <!-- Крепость -->
-    ${hide ? '' : `<text x="40" y="75" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" opacity="0.9">${drink.abv > 0 ? '+' : ''}${drink.abv}</text>`}
+    ${hide ? '' : `<text x="40" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" opacity="0.95">${drink.abv > 0 ? '+' : ''}${drink.abv}</text>`}
   </svg>`;
 }
 
 function startGame() {
   state = {
     round: 1,
+    level: 1,
     player: 0,
     femme: 0,
-    glasses: sample(DRINKS, 3),
+    glasses: [],
     over: false,
+    transitioning: false,
   };
-  document.getElementById('result').classList.remove('show');
   document.getElementById('restartBtn').classList.add('hidden');
+  document.getElementById('resultContent').classList.add('hidden');
+  document.getElementById('placeholder').classList.remove('hidden');
+  document.getElementById('placeholder').textContent = "Выбери рюмку — результат появится здесь";
   document.getElementById('table').classList.remove('hidden');
+  state.glasses = sample(availableDrinks(), 3);
   newRound();
 }
 
@@ -472,7 +758,7 @@ async function newRound() {
   title.classList.remove('shuffling');
   title.textContent = "Смотри, что на столе...";
 
-  renderGlasses(state.glasses, false, false);
+  renderGlasses(state.glasses, false);
   haptic('light');
   await sleep(1500);
 
@@ -481,17 +767,16 @@ async function newRound() {
   phase = "shuffling";
   haptic('medium');
 
-  // Скрываем и мешаем
   for (let i = 0; i < 5; i++) {
     state.glasses = shuffleArray(state.glasses);
-    renderGlasses(state.glasses, true, true);
+    renderGlasses(state.glasses, true);
     await sleep(420);
   }
 
   title.classList.remove('shuffling');
   title.textContent = "Выбирай рюмку — ты не знаешь, что внутри";
   phase = "picking";
-  renderGlasses(state.glasses, true, false);
+  renderGlasses(state.glasses, true);
 }
 
 function renderScores() {
@@ -500,10 +785,11 @@ function renderScores() {
   document.getElementById('femmeScore').textContent = s.femme;
   document.getElementById('playerBar').style.width = Math.min(100, s.player / PLAYER_MAX * 100) + '%';
   document.getElementById('femmeBar').style.width = Math.min(100, s.femme / FEMME_MAX * 100) + '%';
-  document.getElementById('roundInfo').textContent = `Раунд ${s.round}`;
+  document.getElementById('roundInfo').innerHTML =
+    `Раунд ${s.round} <span class="level-badge">Ур. ${s.level}</span>`;
 }
 
-function renderGlasses(glasses, hideLabels, isShuffling) {
+function renderGlasses(glasses, hide) {
   const stage = document.getElementById('glassesStage');
   stage.innerHTML = '';
   glasses.forEach((d, i) => {
@@ -512,10 +798,11 @@ function renderGlasses(glasses, hideLabels, isShuffling) {
     el.style.transform = `translateX(${POSITIONS[i]}px)`;
     el.innerHTML = `
       <span class="num">${i+1}</span>
-      ${glassSVG(d, hideLabels)}
-      <span class="label ${hideLabels ? 'hidden' : ''}">${hideLabels ? '???' : d.name}</span>
+      ${glassSVG(d, hide)}
+      <span class="abv-badge ${hide ? 'hidden' : ''}">${hide ? '?' : (d.abv > 0 ? '+' : '') + d.abv}</span>
+      <span class="label ${hide ? 'hidden' : ''}">${hide ? '???' : d.name}</span>
     `;
-    if (!isShuffling && phase === 'picking') {
+    if (phase === 'picking') {
       el.onclick = () => pick(i, el);
     }
     stage.appendChild(el);
@@ -523,62 +810,99 @@ function renderGlasses(glasses, hideLabels, isShuffling) {
 }
 
 async function pick(idx, el) {
-  if (phase !== "picking" || state.over) return;
+  if (phase !== "picking" || state.over || state.transitioning) return;
   phase = "resolving";
   haptic('light');
-  el.classList.add('picked');
-  document.querySelectorAll('.glass').forEach(g => { if (g !== el) g.classList.add('disabled'); });
-  await sleep(450);
+  startMusic(); // музыка запускается при первом выборе
 
   const chosen = state.glasses[idx];
   const remaining = state.glasses.filter((_, i) => i !== idx);
-  const femmePick = remaining[Math.floor(Math.random() * remaining.length)];
+
+  let femmePool = remaining.filter(d => d.abv > 0);
+  if (femmePool.length === 0) femmePool = remaining;
+  const femmePick = femmePool[Math.floor(Math.random() * femmePool.length)];
 
   state.player = Math.max(0, Math.min(PLAYER_MAX, state.player + chosen.abv));
   state.femme = Math.max(0, Math.min(FEMME_MAX, state.femme + femmePick.abv));
 
+  // Скрываем остальные рюмки, оставляем выбранную
+  document.querySelectorAll('.glass').forEach((g, i) => {
+    if (i !== idx) {
+      g.style.opacity = '0';
+      g.style.transform += ' scale(0.6)';
+      g.style.pointerEvents = 'none';
+    }
+  });
+
+  const chosenEl = document.querySelectorAll('.glass')[idx];
+  chosenEl.classList.add('picked');
+  chosenEl.innerHTML = `
+    <span class="num">${idx+1}</span>
+    ${glassSVG(chosen, false)}
+    <span class="abv-badge">${chosen.abv > 0 ? '+' : ''}${chosen.abv}</span>
+    <span class="label">${chosen.name}</span>
+  `;
+
   let verdict = null;
+  let levelUp = false;
+
   if (state.player >= PLAYER_MAX) {
-    verdict = { type: 'lose', text: '💀 Ты проиграл. Фамм довольно ухмыляется.' };
+    verdict = { type: 'lose', text: '💀 Ты проиграл' };
     state.over = true;
-    spawnPuke();
   } else if (state.femme >= FEMME_MAX) {
-    verdict = { type: 'win', text: '🏆 Фамм выпила лишнего. Победа!' };
-    state.over = true;
-    spawnPuke();
+    if (state.level < 5) {
+      verdict = { type: 'win', text: '🏆 Уровень пройден!' };
+      levelUp = true;
+    } else {
+      verdict = { type: 'win', text: '👑 Фамм повержена!' };
+      state.over = true;
+    }
   }
 
   renderScores();
-  showResult(chosen, femmePick, verdict);
+  await sleep(450);
 
-  if (!state.over) {
-    state.round += 1;
-    state.glasses = sample(DRINKS, 3);
-    await sleep(1600);
-    document.getElementById('result').classList.remove('show');
-    newRound();
+  if (verdict) {
+    showResult(chosen, femmePick, verdict);
+    if (state.over) {
+      document.getElementById('restartBtn').classList.remove('hidden');
+      return;
+    }
   }
+
+  await sleep(2000);
+
+  if (levelUp) {
+    state.level += 1;
+    showLevelBanner(state.level);
+    haptic('success');
+    await sleep(2000);
+    state.player = 0;
+    state.femme = 0;
+    renderScores();
+  }
+
+  state.round += 1;
+  state.glasses = sample(availableDrinks(), 3);
+  document.getElementById('resultContent').classList.add('hidden');
+  document.getElementById('placeholder').classList.remove('hidden');
+  newRound();
 }
 
-function spawnPuke() {
-  const el = document.createElement('div');
-  el.className = 'puke-emoji';
-  el.textContent = '🤮';
-  el.style.left = '50%';
-  el.style.top = '40%';
-  el.style.transform = 'translate(-50%, -50%)';
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1300);
+function showLevelBanner(lvl) {
+  const banner = document.getElementById('levelBanner');
+  document.getElementById('lvlNum').textContent = lvl;
+  banner.classList.add('show');
+  setTimeout(() => banner.classList.remove('show'), 1800);
 }
 
 function showResult(chosen, femmePick, verdict) {
-  const r = document.getElementById('result');
-  const c = document.getElementById('resultContent');
+  const placeholder = document.getElementById('placeholder');
+  const content = document.getElementById('resultContent');
+  placeholder.classList.add('hidden');
+  content.classList.remove('hidden');
+
   let html = `
-    <div class="line player">
-      <span class="who">Ты выпил</span>
-      <span class="what">${chosen.name} (${chosen.abv > 0 ? '+' : ''}${chosen.abv})</span>
-    </div>
     <div class="line femme">
       <span class="who">Фамм выпила</span>
       <span class="what">${femmePick.name} (${femmePick.abv > 0 ? '+' : ''}${femmePick.abv})</span>
@@ -596,13 +920,10 @@ function showResult(chosen, femmePick, verdict) {
   if (verdict) {
     html += `<div class="verdict ${verdict.type}">${verdict.text}</div>`;
     haptic(verdict.type === 'win' ? 'success' : 'error');
-    document.getElementById('restartBtn').classList.remove('hidden');
-    phase = "over";
   } else {
     haptic('medium');
   }
-  c.innerHTML = html;
-  r.classList.add('show');
+  content.innerHTML = html;
 }
 
 startGame();
