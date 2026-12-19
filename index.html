@@ -25,7 +25,7 @@
     background: #0a0608;
     color: var(--text);
     min-height: 100vh;
-    padding: 8px;
+    padding: 12px 8px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -201,7 +201,8 @@
     flex: 1;
     position: relative;
     z-index: 10;
-    padding-bottom: 130px;
+    padding-top: 20px;
+    padding-bottom: 90px;
   }
 
   .header {
@@ -212,7 +213,6 @@
     background: linear-gradient(90deg, rgba(230,28,46,0.2), rgba(0,0,0,0));
     border-left: 3px solid var(--accent);
     border-radius: 8px;
-    margin-top: 8px;
   }
   .header .icon {
     width: 38px;
@@ -238,24 +238,6 @@
     color: var(--muted);
     margin-top: 2px;
   }
-  .header .mute-btn {
-    margin-left: auto;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(230,28,46,0.4);
-    background: rgba(26,11,14,0.9);
-    color: var(--accent);
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
-    flex-shrink: 0;
-  }
-  .header .mute-btn:active { transform: scale(0.9); }
-  .header .mute-btn.muted { color: var(--muted); border-color: var(--muted); }
 
   .scoreboard { display: flex; gap: 8px; }
   .score-card {
@@ -561,7 +543,6 @@
       <h1>Pukey Goddess Shot Trick</h1>
       <p>Перепей демоницу — или стань её добычей</p>
     </div>
-    <button class="mute-btn muted" id="muteBtn" onclick="toggleMusic()">🔇</button>
   </div>
 
   <div class="scoreboard">
@@ -611,34 +592,22 @@ if (tg.setHeaderColor) tg.setHeaderColor('#0a0608');
 if (tg.setBackgroundColor) tg.setBackgroundColor('#0a0608');
 
 const music = document.getElementById('bgMusic');
-const muteBtn = document.getElementById('muteBtn');
 let musicStarted = false;
-
 music.volume = 0.35;
 
 function startMusic() {
   if (musicStarted) return;
   musicStarted = true;
-  music.play().then(() => {
-    muteBtn.classList.remove('muted');
-    muteBtn.textContent = '🔊';
-  }).catch(() => {
+  music.play().catch(() => {
     musicStarted = false;
   });
 }
 
-function toggleMusic() {
-  if (music.paused) {
-    music.play().then(() => {
-      muteBtn.classList.remove('muted');
-      muteBtn.textContent = '🔊';
-    }).catch(() => {});
-  } else {
-    music.pause();
-    muteBtn.classList.add('muted');
-    muteBtn.textContent = '🔇';
-  }
-}
+['pointerdown', 'touchstart', 'click'].forEach(evt => {
+  document.addEventListener(evt, () => {
+    if (!musicStarted) startMusic();
+  }, { once: true, passive: true });
+});
 
 const DRINKS = [
   { name: "Люцифабсент",  abv: 1,  color: "#5cff8a", color2: "#1a7a3a", unlock: 1 },
@@ -813,7 +782,7 @@ async function pick(idx, el) {
   if (phase !== "picking" || state.over || state.transitioning) return;
   phase = "resolving";
   haptic('light');
-  startMusic(); // музыка запускается при первом выборе
+  startMusic();
 
   const chosen = state.glasses[idx];
   const remaining = state.glasses.filter((_, i) => i !== idx);
@@ -825,7 +794,6 @@ async function pick(idx, el) {
   state.player = Math.max(0, Math.min(PLAYER_MAX, state.player + chosen.abv));
   state.femme = Math.max(0, Math.min(FEMME_MAX, state.femme + femmePick.abv));
 
-  // Скрываем остальные рюмки, оставляем выбранную
   document.querySelectorAll('.glass').forEach((g, i) => {
     if (i !== idx) {
       g.style.opacity = '0';
