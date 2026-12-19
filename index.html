@@ -47,566 +47,277 @@
     transition: transform 0.7s cubic-bezier(.7,0,.3,1), opacity 0.7s ease;
     padding: 20px;
   }
-  .splash.hide {
-    transform: translateY(-110%);
-    opacity: 0;
-    pointer-events: none;
-  }
+  .splash.hide { transform: translateY(-110%); opacity: 0; pointer-events: none; }
   .splash .splash-icon {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    border: 2px solid var(--accent);
-    background: #1a0b0e;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 36px;
-    box-shadow: 0 0 30px rgba(230,28,46,0.6);
-    margin-bottom: 8px;
-    animation: splashPulse 2s ease-in-out infinite;
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 2px solid var(--accent); background: #1a0b0e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; box-shadow: 0 0 30px rgba(230,28,46,0.6);
+    margin-bottom: 8px; animation: splashPulse 2s ease-in-out infinite;
   }
   @keyframes splashPulse {
     0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(230,28,46,0.6); }
     50% { transform: scale(1.06); box-shadow: 0 0 45px rgba(230,28,46,0.9); }
   }
   .splash .splash-title {
-    font-size: 26px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: var(--accent);
-    text-shadow: 0 0 20px rgba(230,28,46,0.9);
-    text-transform: uppercase;
-    text-align: center;
+    font-size: 26px; font-weight: 900; letter-spacing: 2px;
+    color: var(--accent); text-shadow: 0 0 20px rgba(230,28,46,0.9);
+    text-transform: uppercase; text-align: center;
   }
   .splash .splash-sub {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: #5a4045;
-    text-align: center;
-    margin-top: -2px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    color: #5a4045; text-align: center; margin-top: -2px;
   }
   .splash .start-btn {
-    margin-top: 26px;
-    padding: 14px 46px;
+    margin-top: 26px; padding: 14px 46px;
     background: linear-gradient(135deg, #b81526, #e61c2e 60%, #ff4d5a);
-    border: 2px solid #ff8a8a;
-    border-radius: 8px;
-    color: #fff;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    cursor: pointer;
+    border: 2px solid #ff8a8a; border-radius: 8px; color: #fff;
+    font-size: 20px; font-weight: 900; letter-spacing: 4px;
+    text-transform: uppercase; cursor: pointer;
     box-shadow: 0 0 24px rgba(230,28,46,0.7), inset 0 0 12px rgba(255,255,255,0.15);
     transform: rotate(-6deg) skewX(-8deg) translateY(0);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
     text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    position: relative;
   }
-  .splash .start-btn:active {
-    transform: rotate(-6deg) skewX(-8deg) scale(0.93);
-    box-shadow: 0 0 36px rgba(230,28,46,1);
-  }
+  .splash .start-btn:active { transform: rotate(-6deg) skewX(-8deg) scale(0.93); box-shadow: 0 0 36px rgba(230,28,46,1); }
   .splash .start-btn::after {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border: 1px dashed rgba(255,255,255,0.25);
-    border-radius: 5px;
-    pointer-events: none;
+    content: ''; position: absolute; inset: 4px;
+    border: 1px dashed rgba(255,255,255,0.25); border-radius: 5px; pointer-events: none;
   }
 
-  .bar-scene {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
+  .bar-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .bar-backwall {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 50% 0%, #3a0a12 0%, #1a0508 50%, #0a0304 100%);
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, #3a0a12 0%, #1a0508 50%, #0a0304 100%);
   }
   .bar-backwall::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    content: ''; position: absolute; inset: 0;
     background:
       repeating-linear-gradient(90deg, rgba(230,28,46,0.04) 0 1px, transparent 1px 60px),
       repeating-linear-gradient(0deg, rgba(230,28,46,0.03) 0 1px, transparent 1px 80px);
   }
-  .shelf {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 6px;
-    background: linear-gradient(180deg, #3a1a10, #1a0a06);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.8);
-  }
-  .shelf-1 { top: 18%; }
-  .shelf-2 { top: 34%; }
-  .shelf-3 { top: 50%; }
-  .bottles {
-    position: absolute;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-around;
-    align-items: flex-end;
-    padding: 0 10px;
-  }
+  .shelf { position: absolute; left: 0; right: 0; height: 6px; background: linear-gradient(180deg, #3a1a10, #1a0a06); box-shadow: 0 4px 12px rgba(0,0,0,0.8); }
+  .shelf-1 { top: 18%; } .shelf-2 { top: 34%; } .shelf-3 { top: 50%; }
+  .bottles { position: absolute; left: 0; right: 0; display: flex; justify-content: space-around; align-items: flex-end; padding: 0 10px; }
   .bottles-1 { top: calc(18% - 48px); height: 48px; }
   .bottles-2 { top: calc(34% - 42px); height: 42px; }
   .bottles-3 { top: calc(50% - 38px); height: 38px; }
   .bottle {
-    width: 14px;
-    height: 100%;
-    border-radius: 2px 2px 0 0;
+    width: 14px; height: 100%; border-radius: 2px 2px 0 0;
     background: linear-gradient(180deg, rgba(230,28,46,0.5), rgba(122,16,32,0.8));
-    box-shadow: 0 0 8px rgba(230,28,46,0.3);
-    position: relative;
+    box-shadow: 0 0 8px rgba(230,28,46,0.3); position: relative;
   }
   .bottle::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 6px;
-    height: 8px;
-    border-radius: 2px 2px 0 0;
-    background: rgba(230,28,46,0.4);
+    content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    width: 6px; height: 8px; border-radius: 2px 2px 0 0; background: rgba(230,28,46,0.4);
   }
   .bottle:nth-child(2n) { height: 85%; background: linear-gradient(180deg, rgba(255,160,74,0.4), rgba(138,74,26,0.8)); }
   .bottle:nth-child(3n) { height: 70%; background: linear-gradient(180deg, rgba(192,92,255,0.4), rgba(92,26,138,0.8)); }
   .bottle:nth-child(5n) { height: 95%; background: linear-gradient(180deg, rgba(92,255,138,0.3), rgba(26,122,58,0.7)); }
 
   .bar-counter {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 120px;
-    background:
-      linear-gradient(180deg, #4a1a0e 0%, #2a0e06 40%, #1a0804 100%);
+    position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+    background: linear-gradient(180deg, #4a1a0e 0%, #2a0e06 40%, #1a0804 100%);
     border-top: 3px solid #6a2a16;
-    box-shadow:
-      0 -8px 30px rgba(230,28,46,0.25),
-      inset 0 2px 0 rgba(255,180,120,0.15);
+    box-shadow: 0 -8px 30px rgba(230,28,46,0.25), inset 0 2px 0 rgba(255,180,120,0.15);
   }
-  .bar-counter::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(230,28,46,0.6), transparent);
-  }
-  .bar-counter::after {
-    content: '';
-    position: absolute;
-    top: 12px;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: rgba(255,180,120,0.1);
-  }
+  .bar-counter::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(230,28,46,0.6), transparent); }
+  .bar-counter::after { content: ''; position: absolute; top: 12px; left: 0; right: 0; height: 1px; background: rgba(255,180,120,0.1); }
   .bar-counter-glow {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80%;
-    height: 40px;
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    width: 80%; height: 40px;
     background: radial-gradient(ellipse, rgba(230,28,46,0.15), transparent 70%);
     filter: blur(8px);
   }
 
-  .hanging-sign {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    z-index: 2;
+  /* === ЧАСТИЦЫ === */
+  .particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .particle {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: rgba(230,28,46,0.7);
+    box-shadow: 0 0 6px rgba(230,28,46,0.8);
+    animation: particleFloat linear infinite;
   }
-  .chain {
-    width: 4px;
-    height: 36px;
-    background: repeating-linear-gradient(180deg,
-      #6a5a50 0px, #6a5a50 4px,
-      #3a2a20 4px, #3a2a20 8px);
-    box-shadow: 0 0 4px rgba(0,0,0,0.6);
-  }
-  .sign-board {
-    background: linear-gradient(180deg, #2a0e08, #1a0604);
-    border: 2px solid #6a2a16;
-    border-radius: 4px;
-    padding: 6px 18px;
-    box-shadow:
-      0 0 20px rgba(230,28,46,0.35),
-      inset 0 1px 0 rgba(255,180,120,0.2);
-    animation: signSway 4s ease-in-out infinite;
-    transform-origin: top center;
-  }
-  @keyframes signSway {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg); }
-  }
-  .sign-board .sign-text {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    color: var(--accent);
-    text-shadow: 0 0 10px rgba(230,28,46,0.8);
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .sign-board .sign-sub {
-    font-size: 7px;
-    color: var(--muted);
-    letter-spacing: 1px;
-    text-align: center;
-    margin-top: 1px;
+  @keyframes particleFloat {
+    0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+    10% { opacity: 1; transform: translateY(90vh) translateX(10px) scale(1); }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) translateX(-20px) scale(0.5); opacity: 0; }
   }
 
+  .hanging-sign { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 2; }
+  .chain { width: 4px; height: 36px; background: repeating-linear-gradient(180deg, #6a5a50 0px, #6a5a50 4px, #3a2a20 4px, #3a2a20 8px); box-shadow: 0 0 4px rgba(0,0,0,0.6); }
+  .sign-board {
+    background: linear-gradient(180deg, #2a0e08, #1a0604);
+    border: 2px solid #6a2a16; border-radius: 4px; padding: 6px 18px;
+    box-shadow: 0 0 20px rgba(230,28,46,0.35), inset 0 1px 0 rgba(255,180,120,0.2);
+    animation: signSway 4s ease-in-out infinite, signNeon 2.5s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  @keyframes signSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  @keyframes signNeon {
+    0%, 100% { box-shadow: 0 0 20px rgba(230,28,46,0.35), inset 0 1px 0 rgba(255,180,120,0.2); }
+    50% { box-shadow: 0 0 35px rgba(230,28,46,0.7), inset 0 1px 0 rgba(255,180,120,0.3); }
+  }
+  .sign-board .sign-text {
+    font-size: 11px; font-weight: 800; letter-spacing: 3px;
+    color: var(--accent); text-shadow: 0 0 10px rgba(230,28,46,0.8);
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .sign-board .sign-sub { font-size: 7px; color: var(--muted); letter-spacing: 1px; text-align: center; margin-top: 1px; }
+
   .app {
-    width: 100%;
-    max-width: 480px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-    position: relative;
-    z-index: 10;
-    padding-top: 20px;
-    padding-bottom: 80px;
+    width: 100%; max-width: 480px; display: flex; flex-direction: column;
+    gap: 8px; flex: 1; position: relative; z-index: 10;
+    padding-top: 20px; padding-bottom: 80px;
   }
 
   .header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 12px;
+    display: flex; align-items: center; gap: 12px; padding: 8px 12px;
     background: linear-gradient(90deg, rgba(230,28,46,0.2), rgba(0,0,0,0));
-    border-left: 3px solid var(--accent);
-    border-radius: 8px;
+    border-left: 3px solid var(--accent); border-radius: 8px;
   }
   .header .icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 2px solid var(--accent);
-    background: #1a0b0e;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    box-shadow: var(--neon);
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2px solid var(--accent); background: #1a0b0e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: var(--neon);
   }
-  .header .title h1 {
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    color: var(--accent);
-    text-transform: uppercase;
-  }
-  .header .title p {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
+  .header .title h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); text-transform: uppercase; }
+  .header .title p { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
   .scoreboard { display: flex; gap: 8px; }
   .score-card {
-    flex: 1;
-    background: rgba(26,11,14,0.85);
-    border-radius: var(--radius);
-    padding: 8px;
-    text-align: center;
-    border: 1px solid rgba(230,28,46,0.25);
-    backdrop-filter: blur(4px);
+    flex: 1; background: rgba(26,11,14,0.85); border-radius: var(--radius);
+    padding: 8px; text-align: center; border: 1px solid rgba(230,28,46,0.25);
+    backdrop-filter: blur(4px); transition: box-shadow 0.3s;
   }
-  .score-card .label {
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-  }
-  .score-card .value {
-    font-size: 20px;
-    font-weight: 800;
-    margin-top: 2px;
-    text-shadow: var(--neon);
-  }
+  .score-card.danger { box-shadow: 0 0 20px rgba(230,28,46,0.7); border-color: var(--accent); }
+  .score-card .label { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .score-card .value { font-size: 20px; font-weight: 800; margin-top: 2px; text-shadow: var(--neon); }
   .score-card.player .value { color: #fff; }
   .score-card.femme .value { color: var(--accent); }
-  .progress {
-    height: 5px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 3px;
-    margin-top: 5px;
-    overflow: hidden;
-  }
-  .progress-bar {
-    height: 100%;
-    transition: width 0.4s ease;
-    border-radius: 3px;
-  }
+  .progress { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; margin-top: 5px; overflow: hidden; }
+  .progress-bar { height: 100%; transition: width 0.4s ease, background 0.4s ease; border-radius: 3px; }
   .player .progress-bar { background: linear-gradient(90deg, #fff, #ff8a8a); }
   .femme .progress-bar { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
 
-  .round-info {
-    text-align: center;
-    font-size: 10px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
+  .round-info { text-align: center; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
   .round-info .level-badge {
-    display: inline-block;
-    background: var(--accent);
-    color: white;
-    padding: 1px 8px;
-    border-radius: 8px;
-    font-weight: 800;
-    margin-left: 6px;
-    box-shadow: var(--neon);
+    display: inline-block; background: var(--accent); color: white;
+    padding: 1px 8px; border-radius: 8px; font-weight: 800;
+    margin-left: 6px; box-shadow: var(--neon);
   }
 
   .table {
-    flex: 1;
-    background: rgba(26,11,14,0.75);
-    border-radius: var(--radius);
-    padding: 10px 8px;
-    border: 1px solid rgba(230,28,46,0.2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    min-height: 220px;
-    backdrop-filter: blur(3px);
+    flex: 1; background: rgba(26,11,14,0.75); border-radius: var(--radius);
+    padding: 10px 8px; border: 1px solid rgba(230,28,46,0.2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; min-height: 220px; backdrop-filter: blur(3px);
   }
-  .table-title {
-    font-size: 11px;
-    text-align: center;
-    margin-bottom: 8px;
-    color: var(--text);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    min-height: 14px;
-  }
+  .table-title { font-size: 11px; text-align: center; margin-bottom: 8px; color: var(--text); font-weight: 700; letter-spacing: 0.5px; min-height: 14px; }
   .table-title.shuffling { color: var(--accent); text-shadow: var(--neon); }
 
-  .glasses-stage {
-    position: relative;
-    width: 100%;
-    max-width: 300px;
-    height: 140px;
-  }
+  .glasses-stage { position: relative; width: 100%; max-width: 300px; height: 140px; }
   .glass {
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    width: 76px;
-    height: 130px;
-    margin-left: -38px;
+    position: absolute; top: 5px; left: 50%; width: 76px; height: 130px; margin-left: -38px;
     cursor: pointer;
-    transition: transform 0.45s cubic-bezier(.34,1.56,.64,1),
-                filter 0.2s, opacity 0.2s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    user-select: none;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+    transition: transform 0.45s cubic-bezier(.34,1.56,.64,1), filter 0.2s, opacity 0.2s;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    user-select: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
   }
   .glass .num {
-    position: absolute;
-    top: -2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 800;
-    z-index: 2;
-    box-shadow: var(--neon);
+    position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
+    width: 18px; height: 18px; border-radius: 50%; background: var(--accent);
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 800; z-index: 2; box-shadow: var(--neon);
   }
   .glass svg { width: 60px; height: 100px; overflow: visible; }
   .glass .label {
-    font-size: 8px;
-    font-weight: 700;
-    text-align: center;
-    color: var(--text);
-    margin-top: 1px;
-    line-height: 1.1;
-    min-height: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-size: 8px; font-weight: 700; text-align: center; color: var(--text);
+    margin-top: 1px; line-height: 1.1; min-height: 18px;
+    display: flex; align-items: center; justify-content: center;
   }
   .glass .label.hidden { color: var(--muted); font-size: 11px; letter-spacing: 2px; }
   .glass .abv-badge {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0,0,0,0.8);
-    color: var(--accent);
-    font-size: 10px;
-    font-weight: 800;
-    padding: 1px 6px;
-    border-radius: 8px;
-    border: 1px solid var(--accent);
-    z-index: 2;
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.8); color: var(--accent); font-size: 10px; font-weight: 800;
+    padding: 1px 6px; border-radius: 8px; border: 1px solid var(--accent); z-index: 2;
   }
   .glass .abv-badge.hidden { color: var(--muted); border-color: var(--muted); }
   .glass.picked { filter: drop-shadow(0 0 14px var(--accent)); }
   .glass.disabled { pointer-events: none; opacity: 0.35; }
 
   .result {
-    background: rgba(26,11,14,0.9);
-    border-radius: var(--radius);
-    padding: 8px;
-    border: 1px solid var(--accent);
-    box-shadow: var(--neon);
-    min-height: 52px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    backdrop-filter: blur(4px);
-    margin-top: -2px;
+    background: rgba(26,11,14,0.9); border-radius: var(--radius); padding: 8px;
+    border: 1px solid var(--accent); box-shadow: var(--neon); min-height: 52px;
+    display: flex; flex-direction: column; justify-content: center;
+    backdrop-filter: blur(4px); margin-top: -2px;
   }
-  .result .placeholder {
-    text-align: center;
-    color: var(--muted);
-    font-size: 10px;
-    font-style: italic;
-  }
-  .result .line {
-    display: flex;
-    justify-content: space-between;
-    padding: 2px 0;
-    font-size: 11px;
-  }
+  .result .placeholder { text-align: center; color: var(--muted); font-size: 10px; font-style: italic; }
+  .result .line { display: flex; justify-content: space-between; padding: 2px 0; font-size: 11px; }
   .result .line .who { color: var(--muted); }
   .result .line .what { font-weight: 600; }
   .result .line.player .what { color: #fff; }
   .result .line.femme .what { color: var(--accent); }
-  .result .divider {
-    height: 1px;
-    background: rgba(230,28,46,0.2);
-    margin: 2px 0;
-  }
+  .result .divider { height: 1px; background: rgba(230,28,46,0.2); margin: 2px 0; }
   .result .verdict {
-    text-align: center;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 6px;
-    border-radius: 8px;
-    margin-top: 4px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    text-align: center; font-size: 12px; font-weight: 800; padding: 6px;
+    border-radius: 8px; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px;
   }
   .verdict.win { background: rgba(230,28,46,0.2); color: var(--accent); }
   .verdict.lose { background: rgba(255,255,255,0.08); color: var(--muted); }
 
-  .btn {
-    padding: 10px;
-    border-radius: 10px;
-    border: none;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    width: 100%;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
+  .btn { padding: 10px; border-radius: 10px; border: none; font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.15s ease; width: 100%; text-transform: uppercase; letter-spacing: 1px; }
   .btn:active { transform: scale(0.98); }
-  .btn-primary {
-    background: linear-gradient(90deg, var(--accent2), var(--accent));
-    color: white;
-    box-shadow: var(--neon);
-  }
+  .btn-primary { background: linear-gradient(90deg, var(--accent2), var(--accent)); color: white; box-shadow: var(--neon); }
   .hidden { display: none !important; }
 
   .level-banner {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.8);
-    background: linear-gradient(135deg, #1a0604, #2a0e08);
-    border: 2px solid var(--accent);
-    border-radius: 16px;
-    padding: 24px 40px;
-    text-align: center;
-    box-shadow: 0 0 40px rgba(230,28,46,0.6);
-    z-index: 100;
-    opacity: 0;
-    pointer-events: none;
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+    background: linear-gradient(135deg, #1a0604, #2a0e08); border: 2px solid var(--accent);
+    border-radius: 16px; padding: 24px 40px; text-align: center;
+    box-shadow: 0 0 40px rgba(230,28,46,0.6); z-index: 100; opacity: 0; pointer-events: none;
     transition: opacity 0.3s, transform 0.3s;
   }
-  .level-banner.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  .level-banner .lvl-num {
-    font-size: 42px;
-    font-weight: 900;
-    color: var(--accent);
-    text-shadow: 0 0 20px rgba(230,28,46,0.9);
-    line-height: 1;
-  }
-  .level-banner .lvl-text {
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-top: 6px;
-  }
+  .level-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .level-banner .lvl-num { font-size: 42px; font-weight: 900; color: var(--accent); text-shadow: 0 0 20px rgba(230,28,46,0.9); line-height: 1; }
+  .level-banner .lvl-text { font-size: 12px; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; }
 
   .music-btn {
-    position: fixed;
-    bottom: 14px;
-    left: 14px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(230,28,46,0.5);
-    background: rgba(26,11,14,0.9);
-    color: var(--accent);
-    font-size: 18px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: var(--neon);
-    z-index: 50;
-    transition: all 0.15s;
+    position: fixed; bottom: 14px; left: 14px; width: 40px; height: 40px;
+    border-radius: 50%; border: 1px solid rgba(230,28,46,0.5);
+    background: rgba(26,11,14,0.9); color: var(--accent); font-size: 18px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--neon); z-index: 50; transition: all 0.15s;
   }
   .music-btn:active { transform: scale(0.9); }
   .music-btn.muted { color: var(--muted); border-color: var(--muted); box-shadow: none; }
+
+  /* === ТРЯСКА === */
+  .shake { animation: shake 0.5s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px) rotate(-1deg); }
+    40% { transform: translateX(6px) rotate(1deg); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  /* === КОНФЕТТИ === */
+  .confetti {
+    position: fixed; width: 8px; height: 8px; z-index: 200; pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
 </style>
 </head>
 <body>
 
-<!-- ЭКРАН ЗАГРУЗКИ -->
 <div class="splash" id="splash">
   <div class="splash-icon">😈</div>
   <div class="splash-title">Pukey Goddess<br>Shot Trick</div>
@@ -616,7 +327,6 @@
 
 <div class="bar-scene">
   <div class="bar-backwall"></div>
-
   <div class="shelf shelf-1"></div>
   <div class="bottles bottles-1">
     <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
@@ -624,20 +334,17 @@
     <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
     <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
   </div>
-
   <div class="shelf shelf-2"></div>
   <div class="bottles bottles-2">
     <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
     <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
     <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
   </div>
-
   <div class="shelf shelf-3"></div>
   <div class="bottles bottles-3">
     <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
     <div class="bottle"></div><div class="bottle"></div><div class="bottle"></div>
   </div>
-
   <div class="hanging-sign">
     <div class="chain"></div>
     <div class="sign-board">
@@ -645,11 +352,10 @@
       <div class="sign-sub">Hell's Bar · Est. 2019</div>
     </div>
   </div>
-
-  <div class="bar-counter">
-    <div class="bar-counter-glow"></div>
-  </div>
+  <div class="bar-counter"><div class="bar-counter-glow"></div></div>
 </div>
+
+<div class="particles" id="particles"></div>
 
 <div class="app">
   <div class="header">
@@ -659,7 +365,6 @@
       <p>Перепей демоницу — или стань её добычей</p>
     </div>
   </div>
-
   <div class="scoreboard">
     <div class="score-card player">
       <div class="label">Ты</div>
@@ -672,22 +377,16 @@
       <div class="progress"><div class="progress-bar" id="femmeBar" style="width:0%"></div></div>
     </div>
   </div>
-
   <div class="round-info" id="roundInfo">Раунд 1</div>
-
   <div class="table" id="table">
     <div class="table-title" id="tableTitle">Смотри, что на столе...</div>
     <div class="glasses-stage" id="glassesStage"></div>
   </div>
-
   <div class="result" id="result">
     <div class="placeholder" id="placeholder">Выбери рюмку — результат появится здесь</div>
     <div id="resultContent" class="hidden"></div>
   </div>
-
-  <button class="btn btn-primary hidden" id="restartBtn" onclick="startGame()">
-    🔄 Новая партия
-  </button>
+  <button class="btn btn-primary hidden" id="restartBtn" onclick="startGame()">🔄 Новая партия</button>
 </div>
 
 <div class="level-banner" id="levelBanner">
@@ -708,67 +407,84 @@ tg.expand();
 if (tg.setHeaderColor) tg.setHeaderColor('#0a0608');
 if (tg.setBackgroundColor) tg.setBackgroundColor('#0a0608');
 
+/* === ЧАСТИЦЫ === */
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 25; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = Math.random() * 10 + 's';
+  p.style.opacity = 0.3 + Math.random() * 0.5;
+  particlesEl.appendChild(p);
+}
+
+/* === ЗВУКИ WEB AUDIO === */
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+  }
+}
+function playTone(freq, dur, type, vol) {
+  if (!audioCtx) return;
+  try {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol || 0.15, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+function sfxClick() { playTone(520, 0.08, 'triangle', 0.12); }
+function sfxShuffle() { playTone(320 + Math.random() * 180, 0.06, 'sawtooth', 0.06); }
+function sfxWin() { playTone(660, 0.15, 'sine', 0.15); setTimeout(() => playTone(880, 0.2, 'sine', 0.15), 120); }
+function sfxLose() { playTone(220, 0.3, 'sawtooth', 0.15); }
+function sfxPick() { playTone(440, 0.1, 'sine', 0.12); }
+
+/* === МУЗЫКА === */
 const music = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
 let musicStarted = false;
 music.volume = 0.35;
-
 function startMusic() {
   if (musicStarted) return;
   musicStarted = true;
-  music.play().then(() => {
-    musicBtn.classList.remove('muted');
-    musicBtn.textContent = '🔊';
-  }).catch(() => {
-    musicStarted = false;
-  });
+  music.play().then(() => { musicBtn.classList.remove('muted'); musicBtn.textContent = '🔊'; }).catch(() => { musicStarted = false; });
 }
-
 function toggleMusic() {
-  if (music.paused) {
-    music.play().then(() => {
-      musicBtn.classList.remove('muted');
-      musicBtn.textContent = '🔊';
-    }).catch(() => {});
-  } else {
-    music.pause();
-    musicBtn.classList.add('muted');
-    musicBtn.textContent = '🔇';
-  }
+  if (music.paused) { music.play().then(() => { musicBtn.classList.remove('muted'); musicBtn.textContent = '🔊'; }).catch(() => {}); }
+  else { music.pause(); musicBtn.classList.add('muted'); musicBtn.textContent = '🔇'; }
 }
 
+/* === СТАРТ === */
 function startGameFromSplash() {
+  initAudio();
   startMusic();
   const splash = document.getElementById('splash');
   splash.classList.add('hide');
-  setTimeout(() => {
-    splash.style.display = 'none';
-  }, 700);
+  setTimeout(() => { splash.style.display = 'none'; }, 700);
   startGame();
 }
 
+/* === ДАННЫЕ === */
 const DRINKS = [
   { name: "Люцифабсент",  abv: 1,  color: "#5cff8a", color2: "#1a7a3a", unlock: 1 },
   { name: "Мамонтро",     abv: 5,  color: "#ff8a3a", color2: "#8a3a1a", unlock: 1 },
   { name: "Хеллспиритус", abv: 9,  color: "#8a8a8a", color2: "#1a1a1a", unlock: 1 },
-
   { name: "Бельфемёд",    abv: 1,  color: "#ffe25c", color2: "#8a7a1a", unlock: 2 },
   { name: "Сатаводка",    abv: 5,  color: "#ff3a4a", color2: "#8a1a2a", unlock: 2 },
-
   { name: "Вода",         abv: -3, color: "#4aa3ff", color2: "#1a4a7a", unlock: 3 },
   { name: "Вельзебурбон", abv: 5,  color: "#c07a3a", color2: "#6a3a1a", unlock: 3 },
-
   { name: "Левиавит",     abv: 5,  color: "#c05cff", color2: "#5c1a8a", unlock: 4 },
   { name: "Асморетто",    abv: 5,  color: "#ffa04a", color2: "#8a4a1a", unlock: 4 },
-
   { name: "Астакила",     abv: 9,  color: "#f0f0f0", color2: "#6a6a6a", unlock: 5 },
 ];
-const PLAYER_MAX = 30;
-const FEMME_MAX = 30;
-const POSITIONS = [-80, 0, 80];
-
-let state = null;
-let phase = "idle";
+const PLAYER_MAX = 30, FEMME_MAX = 30, POSITIONS = [-80, 0, 80];
+let state = null, phase = "idle";
 
 function haptic(type) {
   try {
@@ -778,40 +494,19 @@ function haptic(type) {
     else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
   } catch (e) {}
 }
-
-function sample(arr, n) {
-  const copy = [...arr];
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const idx = Math.floor(Math.random() * copy.length);
-    out.push(copy.splice(idx, 1)[0]);
-  }
-  return out;
-}
-function shuffleArray(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+function sample(arr, n) { const c = [...arr]; const o = []; for (let i = 0; i < n; i++) { const idx = Math.floor(Math.random() * c.length); o.push(c.splice(idx, 1)[0]); } return o; }
+function shuffleArray(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 function availableDrinks() {
-  const lvl = state.level;
-  let pool = DRINKS.filter(d => d.unlock <= lvl);
-  if (state.round === 1) {
-    pool = pool.filter(d => d.abv > 0);
-  }
+  let pool = DRINKS.filter(d => d.unlock <= state.level);
+  if (state.round === 1) pool = pool.filter(d => d.abv > 0);
   return pool;
 }
 
 function glassSVG(drink, hide) {
-  const c1 = drink.color || "#ff3a4a";
-  const c2 = drink.color2 || "#8a1a2a";
-  const liquid = hide ? "#1a0b0e" : c1;
-  const liquid2 = hide ? "#0a0608" : c2;
+  const c1 = drink.color || "#ff3a4a", c2 = drink.color2 || "#8a1a2a";
+  const liquid = hide ? "#1a0b0e" : c1, liquid2 = hide ? "#0a0608" : c2;
   return `
   <svg viewBox="0 0 80 130">
     <defs>
@@ -824,10 +519,7 @@ function glassSVG(drink, hide) {
         <stop offset="50%" stop-color="rgba(255,255,255,0.1)"/>
         <stop offset="100%" stop-color="rgba(255,255,255,0.4)"/>
       </linearGradient>
-      <filter id="glow">
-        <feGaussianBlur stdDeviation="2" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
+      <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
     <rect x="37" y="100" width="6" height="20" fill="rgba(255,255,255,0.15)"/>
     <ellipse cx="40" cy="122" rx="18" ry="4" fill="rgba(255,255,255,0.12)"/>
@@ -840,15 +532,7 @@ function glassSVG(drink, hide) {
 }
 
 function startGame() {
-  state = {
-    round: 1,
-    level: 1,
-    player: 0,
-    femme: 0,
-    glasses: [],
-    over: false,
-    transitioning: false,
-  };
+  state = { round: 1, level: 1, player: 0, femme: 0, glasses: [], over: false, transitioning: false };
   document.getElementById('restartBtn').classList.add('hidden');
   document.getElementById('resultContent').classList.add('hidden');
   document.getElementById('placeholder').classList.remove('hidden');
@@ -859,24 +543,21 @@ function startGame() {
 }
 
 async function newRound() {
-  phase = "showing";
-  renderScores();
+  phase = "showing"; renderScores();
   const title = document.getElementById('tableTitle');
   title.classList.remove('shuffling');
   title.textContent = "Смотри, что на столе...";
-
   renderGlasses(state.glasses, false);
-  haptic('light');
-  await sleep(1500);
+  haptic('light'); await sleep(1500);
 
   title.classList.add('shuffling');
   title.textContent = "Перемешиваем...";
-  phase = "shuffling";
-  haptic('medium');
+  phase = "shuffling"; haptic('medium');
 
   for (let i = 0; i < 5; i++) {
     state.glasses = shuffleArray(state.glasses);
     renderGlasses(state.glasses, true);
+    sfxShuffle();
     await sleep(420);
   }
 
@@ -892,8 +573,11 @@ function renderScores() {
   document.getElementById('femmeScore').textContent = s.femme;
   document.getElementById('playerBar').style.width = Math.min(100, s.player / PLAYER_MAX * 100) + '%';
   document.getElementById('femmeBar').style.width = Math.min(100, s.femme / FEMME_MAX * 100) + '%';
-  document.getElementById('roundInfo').innerHTML =
-    `Раунд ${s.round} <span class="level-badge">Ур. ${s.level}</span>`;
+  document.getElementById('playerBar').style.background = s.player > 20 ? 'linear-gradient(90deg, #ff4d5a, #ff1a2b)' : 'linear-gradient(90deg, #fff, #ff8a8a)';
+  document.getElementById('femmeBar').style.background = s.femme > 20 ? 'linear-gradient(90deg, #ff1a2b, #e61c2e)' : 'linear-gradient(90deg, var(--accent2), var(--accent))';
+  document.querySelector('.score-card.player').classList.toggle('danger', s.player > 20);
+  document.querySelector('.score-card.femme').classList.toggle('danger', s.femme > 20);
+  document.getElementById('roundInfo').innerHTML = `Раунд ${s.round} <span class="level-badge">Ур. ${s.level}</span>`;
 }
 
 function renderGlasses(glasses, hide) {
@@ -909,22 +593,18 @@ function renderGlasses(glasses, hide) {
       <span class="abv-badge ${hide ? 'hidden' : ''}">${hide ? '?' : (d.abv > 0 ? '+' : '') + d.abv}</span>
       <span class="label ${hide ? 'hidden' : ''}">${hide ? '???' : d.name}</span>
     `;
-    if (phase === 'picking') {
-      el.onclick = () => pick(i, el);
-    }
+    if (phase === 'picking') el.onclick = () => pick(i, el);
     stage.appendChild(el);
   });
 }
 
 async function pick(idx, el) {
   if (phase !== "picking" || state.over || state.transitioning) return;
-  phase = "resolving";
-  haptic('light');
+  phase = "resolving"; haptic('light'); sfxPick();
   startMusic();
 
   const chosen = state.glasses[idx];
   const remaining = state.glasses.filter((_, i) => i !== idx);
-
   let femmePool = remaining.filter(d => d.abv > 0);
   if (femmePool.length === 0) femmePool = remaining;
   const femmePick = femmePool[Math.floor(Math.random() * femmePool.length)];
@@ -933,11 +613,7 @@ async function pick(idx, el) {
   state.femme = Math.max(0, Math.min(FEMME_MAX, state.femme + femmePick.abv));
 
   document.querySelectorAll('.glass').forEach((g, i) => {
-    if (i !== idx) {
-      g.style.opacity = '0';
-      g.style.transform += ' scale(0.6)';
-      g.style.pointerEvents = 'none';
-    }
+    if (i !== idx) { g.style.opacity = '0'; g.style.transform += ' scale(0.6)'; g.style.pointerEvents = 'none'; }
   });
 
   const chosenEl = document.querySelectorAll('.glass')[idx];
@@ -949,20 +625,12 @@ async function pick(idx, el) {
     <span class="label">${chosen.name}</span>
   `;
 
-  let verdict = null;
-  let levelUp = false;
-
-  if (state.player >= PLAYER_MAX) {
-    verdict = { type: 'lose', text: '💀 Ты проиграл' };
-    state.over = true;
-  } else if (state.femme >= FEMME_MAX) {
-    if (state.level < 5) {
-      verdict = { type: 'win', text: '🏆 Уровень пройден!' };
-      levelUp = true;
-    } else {
-      verdict = { type: 'win', text: '👑 Фамм повержена!' };
-      state.over = true;
-    }
+  let verdict = null, levelUp = false;
+  if (state.player >= PLAYER_MAX) { verdict = { type: 'lose', text: '💀 Ты проиграл' }; state.over = true; sfxLose(); }
+  else if (state.femme >= FEMME_MAX) {
+    if (state.level < 5) { verdict = { type: 'win', text: '🏆 Уровень пройден!' }; levelUp = true; }
+    else { verdict = { type: 'win', text: '👑 Фамм повержена!' }; state.over = true; }
+    sfxWin();
   }
 
   renderScores();
@@ -972,19 +640,20 @@ async function pick(idx, el) {
     showResult(chosen, femmePick, verdict);
     if (state.over) {
       document.getElementById('restartBtn').classList.remove('hidden');
+      document.body.classList.add('shake');
+      setTimeout(() => document.body.classList.remove('shake'), 500);
+      if (verdict.type === 'win') spawnConfetti();
       return;
     }
   }
 
   await sleep(2000);
-
   if (levelUp) {
     state.level += 1;
     showLevelBanner(state.level);
     haptic('success');
     await sleep(2000);
-    state.player = 0;
-    state.femme = 0;
+    state.player = 0; state.femme = 0;
     renderScores();
   }
 
@@ -1002,33 +671,36 @@ function showLevelBanner(lvl) {
   setTimeout(() => banner.classList.remove('show'), 1800);
 }
 
+function spawnConfetti() {
+  const colors = ['#e61c2e', '#ff8a3a', '#ffe25c', '#5cff8a', '#c05cff'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.top = '-10px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
 function showResult(chosen, femmePick, verdict) {
   const placeholder = document.getElementById('placeholder');
   const content = document.getElementById('resultContent');
   placeholder.classList.add('hidden');
   content.classList.remove('hidden');
-
   let html = `
     <div class="line femme">
       <span class="who">Фамм выпила</span>
       <span class="what">${femmePick.name} (${femmePick.abv > 0 ? '+' : ''}${femmePick.abv})</span>
     </div>
     <div class="divider"></div>
-    <div class="line player">
-      <span class="who">Ты</span>
-      <span class="what">${state.player}/${PLAYER_MAX}</span>
-    </div>
-    <div class="line femme">
-      <span class="who">Фамм</span>
-      <span class="what">${state.femme}/${FEMME_MAX}</span>
-    </div>
+    <div class="line player"><span class="who">Ты</span><span class="what">${state.player}/${PLAYER_MAX}</span></div>
+    <div class="line femme"><span class="who">Фамм</span><span class="what">${state.femme}/${FEMME_MAX}</span></div>
   `;
-  if (verdict) {
-    html += `<div class="verdict ${verdict.type}">${verdict.text}</div>`;
-    haptic(verdict.type === 'win' ? 'success' : 'error');
-  } else {
-    haptic('medium');
-  }
+  if (verdict) html += `<div class="verdict ${verdict.type}">${verdict.text}</div>`;
   content.innerHTML = html;
 }
 
